@@ -1,0 +1,51 @@
+policy_version: "1.0.0"
+strict_commercial_mode: true
+
+allowed_image_domains:
+  - "images.unsplash.com"
+  - "images.pexels.com"
+  - "cdn.pixabay.com"
+  - "upload.wikimedia.org"
+  - "openclipart.org"
+
+blocked_image_domains:
+  - "shutterstock.com"
+  - "gettyimages.com"
+  - "istockphoto.com"
+  - "vcg.com"
+  - "58pic.com"
+  - "nipic.com"
+  - "huaban.com"
+  - "pinterest.com"
+
+allowed_commercial_fonts:
+  - "AlibabaPuHuiTi"
+  - "HarmonyOS Sans SC"
+  - "Source Han Sans SC"
+  - "Source Han Serif SC"
+  - "Noto Sans SC"
+  - "Noto Serif SC"
+  - "ZCOOL XiaoWei"
+  - "ZCOOL KuaiLe"
+  - "Inter"
+  - "PingFang SC"
+
+valid_license_types:
+  - "AI-Generated-Commercial"
+  - "CC0-Public-Domain"
+  - "Unsplash-License"
+  - "Pexels-License"
+  - "Brand-Owned"
+
+prompt_sanitization:
+  strip_patterns:
+    - "(?i)disney|pixar|marvel|nintendo|pokemon|sanrio|hello kitty"
+    - "(?i)greg rutkowski|alphonse mucha|hayao miyazaki|makoto shinkai"
+    - "(?i)getty|shutterstock|watermark|trademark|copyright"
+  replacement_fallback: "original stylized commercial illustration"
+
+sanitization_enforcement:
+  # 由 scripts/audit-assets.mjs 在校验阶段读取本文件并执行，确保策略与实现不漂移。
+  script: "scripts/audit-assets.mjs"
+  apply_to: ["source_url", "prompt_id", "license_type"]
+  on_hit: "block-and-report"

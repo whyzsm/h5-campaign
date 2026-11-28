@@ -1,0 +1,22 @@
+id: "typo-guochao-calligraphy"
+name: "国潮鎏金书法艺术字"
+tags: ["春节", "中秋", "国潮", "非遗", "开门红", "礼盒"]
+render_strategy: "ai_image_with_alpha"
+recommended_aspect_ratio: "16:9"
+prompt_template:
+  positive: >
+    Modern Chinese brush calligraphy typography reading "{{TEXT}}", bold expressive ink
+    strokes accented with embossed metallic gold leaf texture, subtle vermilion red seal
+    stamp accent, isolated on pure solid white background, high contrast, crisp edges
+  negative: >
+    illegible cursive, messy ink splatters, paper texture background, watermark
+post_process:
+  remove_background: true
+  output_format: "webp"
+  max_width_px: 680
+fallback_svg_preset:
+  font_family: "Source Han Serif SC, Noto Serif SC, serif"
+  font_weight: "900"
+  fill_gradient: ["#FFF7CC", "#F5C242", "#C9820A"]
+  stroke: { color: "#5C0A0A", width: 9 }
+  shadow: { dx: 0, dy: 6, blur: 8, color: "rgba(60, 0, 0, 0.6)" }

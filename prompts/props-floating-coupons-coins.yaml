@@ -1,0 +1,9 @@
+id: "props-floating-coupons-coins"
+name: "悬浮金币礼盒与优惠券氛围件"
+tags: ["抽奖", "大促", "红包", "秒杀"]
+render_strategy: "ai_image_with_alpha"
+items:
+  - key: "prop-left-gift"
+    prompt: "3D stylized glossy gift box tied with golden ribbon floating at slight angle, isolated on pure white background, C4D render, no text"
+  - key: "prop-right-coin"
+    prompt: "3D shiny gold star coin and confetti ribbon floating dynamically, isolated on pure white background, clean edges, no text"

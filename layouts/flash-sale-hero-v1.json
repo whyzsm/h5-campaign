@@ -1,0 +1,54 @@
+{
+  "id": "flash-sale-hero-v1",
+  "name": "限时秒杀与神券抢购页",
+  "artboard": { "width": 750, "height": 1624 },
+  "responsive_rules": {
+    "background_scaling": "cover-center",
+    "short_screen_compact_mode": "scale_center_stage(0.88) when viewport_height < 700px"
+  },
+  "layers": [
+    {
+      "id": "bg-scene",
+      "type": "image",
+      "asset_file": "bg-scene.webp",
+      "z_index": 1,
+      "frame": { "x": 0, "y": 0, "w": 750, "h": 1624 },
+      "pin": "stretch",
+      "motion": { "type": "none" }
+    },
+    {
+      "id": "brand-header",
+      "type": "header-bar",
+      "z_index": 10,
+      "frame": { "x": 40, "y": 48, "w": 670, "h": 56 },
+      "pin": "top-safe-area",
+      "motion": { "type": "fade-in", "delay_ms": 0 }
+    },
+    {
+      "id": "hero-typography",
+      "type": "image-or-svg-text",
+      "asset_file": "hero-typography.webp",
+      "z_index": 20,
+      "frame": { "x": 55, "y": 128, "w": 640, "h": 220 },
+      "pin": "top",
+      "motion": { "type": "spring-drop", "delay_ms": 80 }
+    },
+    {
+      "id": "interactive-stage",
+      "type": "component",
+      "component_ref": "CouponStackStage",
+      "z_index": 30,
+      "frame": { "x": 55, "y": 410, "w": 640, "h": 620 },
+      "pin": "center",
+      "motion": { "type": "scale-in", "delay_ms": 200 }
+    },
+    {
+      "id": "primary-cta",
+      "type": "cta-button",
+      "z_index": 40,
+      "frame": { "x": 115, "y": 1068, "w": 520, "h": 108 },
+      "pin": "bottom-safe-area",
+      "motion": { "type": "heartbeat-scale", "scale_max": 1.04 }
+    }
+  ]
+}

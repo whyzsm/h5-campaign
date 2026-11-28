@@ -1,0 +1,25 @@
+id: "typo-3d-glossy-festival"
+name: "3D膨胀糖果光泽艺术字"
+tags: ["大促", "周年庆", "双十一", "嘉年华", "高饱和", "年轻化"]
+render_strategy: "ai_image_with_alpha"
+recommended_aspect_ratio: "16:9"
+prompt_template:
+  positive: >
+    3D inflatable glossy typography design reading "{{TEXT}}", puffy balloon-like
+    letterforms with translucent jelly texture, vibrant coral orange and warm gold
+    gradient, studio rim lighting, subtle specular highlights, isolated on pure solid
+    white background, centered composition, clean sharp edges, C4D Octane render style,
+    no extra small text, no watermarks
+  negative: >
+    blurry, distorted strokes, extra characters, cluttered background, drop shadow on floor,
+    watermark, signature, low resolution
+post_process:
+  remove_background: true
+  output_format: "webp"
+  max_width_px: 680
+fallback_svg_preset:
+  font_family: "AlibabaPuHuiTi, PingFang SC, sans-serif"
+  font_weight: "900"
+  fill_gradient: ["#FFF099", "#FF9900", "#FF3D00"]
+  stroke: { color: "#6E1400", width: 10 }
+  shadow: { dx: 0, dy: 8, blur: 6, color: "rgba(90, 12, 0, 0.55)" }

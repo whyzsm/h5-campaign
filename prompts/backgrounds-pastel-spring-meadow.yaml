@@ -1,0 +1,16 @@
+id: "bg-pastel-spring-meadow"
+name: "清新春日户外场景背景"
+tags: ["踏青", "春日", "会员日", "签到", "生活", "清新"]
+aspect_ratio: "9:19.5"
+safe_zones:
+  top_header_keep_clean: "0% - 28%"
+  center_stage: "30% - 72%"
+  bottom_cta_keep_clean: "78% - 100%"
+prompt_template:
+  positive: >
+    Vertical mobile campaign illustration background, soft pastel sky blue gradient in upper
+    third with clean copy space, gentle rolling mint green hills at bottom, miniature 3D
+    stylized clouds and warm sunlight beams, playful claymorphism aesthetic, smooth bottom
+    foreground for UI buttons, no text, no letters, no characters
+  negative: >
+    text, watermark, cluttered leaves in sky, dark muddy shadows, photorealistic people

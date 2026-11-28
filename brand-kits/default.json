@@ -1,0 +1,21 @@
+{
+  "brand_id": "_default",
+  "brand_name": "SUPER CAMPAIGN",
+  "tokens": {
+    "primary": "#FF4D2D",
+    "secondary": "#FFD666",
+    "accent": "#00E5FF",
+    "surface_dark": "#1E0906",
+    "text_on_primary": "#FFFFFF",
+    "text_on_secondary": "#3D1200"
+  },
+  "typography": {
+    "licensed_display_font": "AlibabaPuHuiTi, PingFang SC, sans-serif",
+    "licensed_body_font": "PingFang SC, HarmonyOS Sans SC, sans-serif"
+  },
+  "visual_guardrails": {
+    "forbidden_elements": ["竞品Logo", "未授权明星肖像", "真实货币钞票图案"],
+    "logo_min_width_px": 120,
+    "logo_clear_space_ratio": 0.25
+  }
+}

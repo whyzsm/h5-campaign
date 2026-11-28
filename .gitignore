@@ -1,0 +1,11 @@
+deliverables/
+output/
+node_modules/
+.vite/
+dist/
+*.log
+.DS_Store
+*.webp
+*.png
+*.jpg
+*.jpeg

@@ -1,0 +1,65 @@
+schema_version: "1.0.0"
+skill_id: "mobile-h5-campaign-builder"
+updated_at: "2026-11-28"
+
+viewport_standard:
+  design_width: 750
+  design_height: 1624
+  logic_width: 375
+  logic_height: 812
+  core_safe_zone: { x: 48, y: 120, width: 654, height: 1120 }
+  device_matrix:
+    - { name: "iPhone SE / Mini", width: 375, height: 667, dpr: 2 }
+    - { name: "iPhone 15 / 16 Pro", width: 393, height: 852, dpr: 3 }
+    - { name: "iPhone 16 Pro Max", width: 440, height: 956, dpr: 3 }
+    - { name: "Android Mainstream", width: 360, height: 800, dpr: 3 }
+    - { name: "Android Large", width: 412, height: 915, dpr: 2.625 }
+
+registries:
+  typography: "prompts/typography-*.yaml"
+  backgrounds: "prompts/backgrounds-*.yaml"
+  props: "prompts/props-*.yaml"
+  layouts: "layouts/*.json"
+  brands: "brand-kits/default.json"
+  compliance: "compliance/license-policy.yaml"
+  templates: "templates/h5-campaign.html"
+
+deliverables:
+  - id: design-elements
+    format: md+json
+    path: "deliverables/<campaign_slug>/01-design-elements"
+  - id: effect-svg
+    format: svg
+    path: "deliverables/<campaign_slug>/02-mockup/campaign-full-mockup.svg"
+    contract: "750x1624, layered <g id>, hidden safe-zone layer"
+  - id: h5-page
+    format: html
+    path: "deliverables/<campaign_slug>/03-h5-interactive/index.html"
+    contract: "self-contained, no external script/style/font refs"
+
+compliance:
+  policy_file: "compliance/license-policy.yaml"
+  strict_commercial_mode: true
+  valid_license_types:
+    - "AI-Generated-Commercial"
+    - "CC0-Public-Domain"
+    - "Unsplash-License"
+    - "Pexels-License"
+    - "Brand-Owned"
+  deny: ["uncited-web-image", "commercial-font-file", "watermarked-image"]
+
+asset_output:
+  generated_images_dir: "deliverables/<campaign_slug>/01-design-elements"
+  external_images_dir: "deliverables/<campaign_slug>/01-design-elements/external"
+  binaries_in_repo: false
+  provenance_required: true
+
+verification:
+  fixture: "examples/demo-campaign.md"
+  gates:
+    - "node scripts/audit-assets.mjs --dir <deliverables>/01-design-elements"
+    - "node scripts/check-svg.mjs --svg <deliverables>/02-mockup/campaign-full-mockup.svg"
+    - "node scripts/check-responsive.mjs --html <deliverables>/03-h5-interactive/index.html"
+  all_must_exit_zero: true
+
+allowed_tools: "Read, Write, Edit, Bash, ImageGen, WebSearch, WebFetch"
