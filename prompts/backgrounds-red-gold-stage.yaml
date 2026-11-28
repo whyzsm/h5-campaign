@@ -1,0 +1,17 @@
+id: "bg-red-gold-stage"
+name: "红金立体庆典舞台背景"
+tags: ["春节", "开门红", "红包", "抽奖", "国潮", "大促"]
+aspect_ratio: "9:19.5"
+safe_zones:
+  top_header_keep_clean: "0% - 28%"
+  center_stage: "30% - 72%"
+  bottom_cta_keep_clean: "78% - 100%"
+prompt_template:
+  positive: >
+    Vertical mobile campaign background, festive crimson red and champagne gold color palette,
+    minimalist geometric podium stage at lower center, soft volumetric spotlight rays from top,
+    upper third clean smooth dark-red gradient sky with ample copy space, subtle floating gold
+    dust particles, modern 3D matte clay and metallic gold texture, clean edge-to-edge bleed,
+    no text, no typography, no characters
+  negative: >
+    text, letters, numbers, logos, crowded patterns in upper area, harsh noise, watermark

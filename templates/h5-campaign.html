@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="format-detection" content="telephone=no, email=no" />
+<meta name="theme-color" content="#1e0906" />
+<title>狂欢盛典 · 幸运大抽奖</title>
+<style>
+  :root{
+    --primary:#FF4D2D; --secondary:#FFD666; --surface-dark:#1E0906;
+    --text-on-primary:#FFFFFF; --text-on-secondary:#3D1200;
+    --safe-top:env(safe-area-inset-top,0px); --safe-bottom:env(safe-area-inset-bottom,0px);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;width:100%;min-height:100dvh;overscroll-behavior-y:none;
+    user-select:none;-webkit-user-select:none;
+    font-family:"PingFang SC","HarmonyOS Sans SC",system-ui,-apple-system,sans-serif;
+    background:#0d0403;color:#fff}
+  .h5-shell{position:relative;width:100%;max-width:480px;min-height:100dvh;margin:0 auto;
+    overflow-x:hidden;display:flex;flex-direction:column;justify-content:space-between;
+    padding-top:calc(12px + var(--safe-top));padding-bottom:calc(20px + var(--safe-bottom));
+    background:radial-gradient(circle at 50% 42%,#ff5e3a 0%,#991408 58%,#1e0906 100%)}
+  .row{display:flex;align-items:center;justify-content:space-between;padding:0 16px;z-index:10}
+  .pill{padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700}
+  .pill-brand{background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.25)}
+  .pill-rule{background:rgba(255,255,255,.15);color:rgba(255,255,255,.9);border:0;cursor:pointer}
+  .hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 16px;z-index:10}
+  .hero h1{margin:0;font-size:36px;line-height:1.15;font-weight:900;letter-spacing:1px;
+    background:linear-gradient(180deg,#FFF9D6 0%,#FFD666 55%,#FF9900 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 4px 6px rgba(70,8,0,.6))}
+  .badge{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:6px 16px;
+    border-radius:999px;background:rgba(0,0,0,.35);border:1px solid rgba(252,211,77,.5);
+    color:#fde68a;font-size:12px;font-weight:600}
+  .stage{position:relative;display:flex;align-items:center;justify-content:center;
+    margin:8px 0;z-index:10}
+  .wheel{position:relative;width:290px;height:290px;border-radius:50%;padding:12px;
+    background:linear-gradient(#fde68a,#f59e0b,#ea580c);
+    box-shadow:0 14px 32px rgba(0,0,0,.5)}
+  .wheel-disc{width:100%;height:100%;border-radius:50%;overflow:hidden;position:relative;
+    border:4px solid #7f1d1d;background:#fffbeb;transition:transform 3.3s cubic-bezier(.16,1,.3,1)}
+  .slice{position:absolute;inset:0;display:flex;justify-content:center;padding-top:16px;
+    transform-origin:50% 50%}
+  .slice span{width:64px;text-align:center;line-height:1.15;font-size:11px;font-weight:800;color:#7f1d1d}
+  .spin-btn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:64px;height:64px;border-radius:50%;border:4px solid #fde68a;
+    background:linear-gradient(#ef4444,#991b1b);color:#fef3c7;font-weight:900;font-size:14px;
+    box-shadow:0 6px 14px rgba(0,0,0,.45);z-index:2}
+  .spin-btn:disabled{opacity:.75}
+  .footer{display:flex;flex-direction:column;align-items:center;padding:0 24px;z-index:10}
+  .cta{width:100%;padding:14px 0;border-radius:999px;border:2px solid #FFF3C4;cursor:pointer;
+    background:linear-gradient(#FFF099,#FFD666,#FFAA00);color:#3D1200;font-weight:900;font-size:18px;
+    box-shadow:0 8px 20px rgba(255,170,0,.45)}
+  .cta:disabled{opacity:.75;cursor:default}
+  .disclaimer{margin:10px 0 0;font-size:11px;color:rgba(255,255,255,.55);text-align:center}
+  .overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
+    padding:24px;background:rgba(0,0,0,.7)}
+  .overlay[hidden]{display:none}
+  .dialog{width:100%;max-width:320px;border-radius:16px;padding:24px;text-align:center;
+    border:2px solid #fcd34d;background:linear-gradient(#dc2626,#7f1d1d)}
+  .dialog h2{margin:8px 0 0;font-size:24px;font-weight:900;color:#fff}
+  .dialog p{margin:0;color:#fde68a;font-size:14px;font-weight:700}
+  .dialog .ok{margin-top:24px;width:100%;padding:10px 0;border:0;border-radius:999px;
+    background:#fcd34d;color:#7f1d1d;font-weight:800;font-size:14px;cursor:pointer}
+  .dialog-rules{background:#292524;border:1px solid rgba(255,255,255,.15);text-align:left}
+  .dialog-rules h3{margin:0;color:#fcd34d;font-size:15px}
+  .dialog-rules ul{padding-left:18px;margin:12px 0 0;color:rgba(255,255,255,.8);font-size:12px;line-height:1.7}
+  .dialog-rules .close{background:none;border:0;color:rgba(255,255,255,.7);cursor:pointer;font-size:16px}
+
+  @keyframes spring-drop{0%{opacity:0;transform:translateY(-28px) scale(.92)}100%{opacity:1;transform:translateY(0) scale(1)}}
+  @keyframes float-loop{0%,100%{transform:translateY(-5px)}50%{transform:translateY(5px)}}
+  @keyframes heartbeat-scale{0%,100%{transform:scale(1)}50%{transform:scale(1.038)}}
+  @keyframes fade-in{from{opacity:0}to{opacity:1}}
+  @keyframes scale-in{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+  .anim-spring-drop{animation:spring-drop .7s cubic-bezier(.34,1.56,.64,1) both}
+  .anim-spring-drop.d1{animation-delay:.08s}
+  .anim-spring-drop.d2{animation-delay:.16s}
+  .anim-float-loop{animation:float-loop 3s ease-in-out infinite}
+  .anim-heartbeat-scale{animation:heartbeat-scale 1.6s ease-in-out infinite}
+  .anim-fade-in{animation:fade-in .6s ease both}
+  .anim-scale-in{animation:scale-in .6s cubic-bezier(.16,1,.3,1) .22s both}
+  .prop{position:absolute;color:rgba(253,230,138,.8);font-size:32px}
+
+  @media (max-height:700px){
+    .h5-compact-stage{transform:scale(.86);transform-origin:center center;margin-top:-14px;margin-bottom:-14px}
+    .hero h1{font-size:30px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+      transition-duration:.01ms!important}
+  }
+</style>
+</head>
+<body>
+<main class="h5-shell">
+  <header class="row anim-fade-in">
+    <span class="pill pill-brand">BRAND CAMPAIGN</span>
+    <button type="button" class="pill pill-rule" id="ruleBtn">活动规则</button>
+  </header>
+
+  <section class="hero">
+    <h1 class="anim-spring-drop">狂欢盛典 幸运大抽奖</h1>
+    <div class="badge anim-spring-drop d1"><span class="anim-float-loop" style="display:inline-block">✦</span>每日免费抽 1 次 · 100% 赢好礼</div>
+    <div class="badge anim-spring-drop d2" style="opacity:.9">super campaign · 好运不停</div>
+  </section>
+
+  <section class="stage h5-compact-stage anim-scale-in">
+    <span class="prop anim-float-loop" style="left:16px;top:6px">◆</span>
+    <span class="prop anim-float-loop" style="right:18px;bottom:10px;animation-delay:.4s">✦</span>
+    <div class="wheel">
+      <div class="wheel-disc" id="wheelDisc"></div>
+      <button type="button" class="spin-btn" id="spinBtn">GO</button>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <button type="button" class="cta anim-heartbeat-scale" id="ctaBtn">立即参与抽奖</button>
+    <p class="disclaimer">活动期间每人每日享 1 次免费机会 · 页面视觉仅供参考</p>
+  </footer>
+</main>
+
+<div class="overlay" id="prizeOverlay" hidden>
+  <div class="dialog">
+    <p>恭喜您获得</p>
+    <h2 id="prizeName">神秘好礼</h2>
+    <button type="button" class="ok" id="prizeOk">开心收下</button>
+  </div>
+</div>
+
+<div class="overlay" id="ruleOverlay" hidden>
+  <div class="dialog dialog-rules">
+    <div class="row" style="padding:0 0 12px">
+      <h3>活动规则说明</h3>
+      <button type="button" class="close" id="ruleClose">×</button>
+    </div>
+    <ul>
+      <li>所有注册用户每日可参与 1 次转盘抽奖。</li>
+      <li>虚拟优惠券将自动发放至您的账户卡包中。</li>
+      <li>严禁使用任何自动化脚本刷取奖励。</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+(function(){
+  var PRIZES=[
+    {label:'888元锦鲤红包',bg:'#FFF3D6'},
+    {label:'50元无门槛券',bg:'#FFFFFF'},
+    {label:'定制周边礼盒',bg:'#FFF3D6'},
+    {label:'100积分奖励',bg:'#FFFFFF'},
+    {label:'20元立减券',bg:'#FFF3D6'},
+    {label:'神秘盲盒体验',bg:'#FFFFFF'}
+  ];
+  var disc=document.getElementById('wheelDisc');
+  var spinBtn=document.getElementById('spinBtn');
+  var ctaBtn=document.getElementById('ctaBtn');
+  var prizeOverlay=document.getElementById('prizeOverlay');
+  var ruleOverlay=document.getElementById('ruleOverlay');
+  var prizeName=document.getElementById('prizeName');
+  var spinning=false;
+  var rotation=0;
+  var sliceDeg=360/PRIZES.length;
+
+  PRIZES.forEach(function(prize,idx){
+    var slice=document.createElement('div');
+    slice.className='slice';
+    slice.style.transform='rotate('+(sliceDeg*idx)+'deg)';
+    slice.style.background=idx%2===0?'rgba(255,243,214,.35)':'rgba(255,255,255,.35)';
+    var span=document.createElement('span');
+    span.textContent=prize.label;
+    slice.appendChild(span);
+    disc.appendChild(slice);
+  });
+
+  function spin(){
+    if(spinning)return;
+    spinning=true;
+    spinBtn.disabled=true;
+    ctaBtn.disabled=true;
+    spinBtn.textContent='抽奖中';
+    ctaBtn.textContent='好运正在降临...';
+    var targetIndex=Math.floor(Math.random()*PRIZES.length);
+    var targetAngle=360*5+(360-targetIndex*sliceDeg-sliceDeg/2);
+    rotation+=targetAngle;
+    disc.style.transform='rotate('+rotation+'deg)';
+    window.setTimeout(function(){
+      spinning=false;
+      spinBtn.disabled=false;
+      ctaBtn.disabled=false;
+      spinBtn.textContent='GO';
+      ctaBtn.textContent='立即参与抽奖';
+      prizeName.textContent=PRIZES[targetIndex].label;
+      prizeOverlay.hidden=false;
+    },3400);
+  }
+
+  spinBtn.addEventListener('click',spin);
+  ctaBtn.addEventListener('click',spin);
+  document.getElementById('prizeOk').addEventListener('click',function(){prizeOverlay.hidden=true;});
+  document.getElementById('ruleBtn').addEventListener('click',function(){ruleOverlay.hidden=false;});
+  document.getElementById('ruleClose').addEventListener('click',function(){ruleOverlay.hidden=true;});
+  [prizeOverlay,ruleOverlay].forEach(function(el){
+    el.addEventListener('click',function(ev){if(ev.target===el)el.hidden=true;});
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+id: "typo-neon-cyber-glass"
+name: "霓虹玻璃态科技艺术字"
+tags: ["科技", "AI", "首发", "电音", "潮玩", "赛博"]
+render_strategy: "ai_image_with_alpha"
+recommended_aspect_ratio: "16:9"
+prompt_template:
+  positive: >
+    Futuristic frosted glass and glowing cyan-magenta neon typography reading "{{TEXT}}",
+    sleek beveled acrylic edges, holographic refraction, studio dark background isolated
+    cleanly for alpha extraction, sharp vector-like legibility, Blender Cycles render
+  negative: >
+    messy wires, unreadable text, background city, lens flare covering letters, watermark
+post_process:
+  remove_background: true
+  output_format: "webp"
+  max_width_px: 680
+fallback_svg_preset:
+  font_family: "HarmonyOS Sans SC, PingFang SC, sans-serif"
+  font_weight: "900"
+  fill_gradient: ["#FFFFFF", "#70F3FF", "#A855F7"]
+  stroke: { color: "#1E1B4B", width: 8 }
+  shadow: { dx: 0, dy: 6, blur: 12, color: "rgba(0, 229, 255, 0.65)" }
